@@ -11,6 +11,7 @@ import OpenAIPixel from "@/components/analytics/OpenAIPixel";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import PreviewRibbon from "@/components/layout/PreviewRibbon";
 import IntroHead from "@/components/home/IntroHead";
+import SeasonHead from "@/components/layout/SeasonHead";
 import RevealObserver from "@/components/ui/RevealObserver";
 
 // Font budget: at most 100 KB of fonts preloaded. Archivo (the display face,
@@ -134,6 +135,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${archivo.variable} ${montserrat.variable}`}>
       <head>
         <IntroHead />
+        <SeasonHead />
         <JsonLd />
       </head>
       <body className="antialiased">
