@@ -19,6 +19,8 @@
 @import "./styles/about.css";
 @import "./styles/conversion.css";
 @import "./styles/reading.css";
+/* Seasonal: only applies while html[data-season="christmas"] is set. */
+@import "./styles/christmas.css";
 
 /* Tailwind reads every file in the project for class names. The ones written
    in tests and tooling are fixtures, not markup, and must not end up in the

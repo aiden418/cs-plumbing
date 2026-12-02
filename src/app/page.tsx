@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import ChristmasGreeting from "@/components/home/ChristmasGreeting";
 import HomeIntro from "@/components/home/HomeIntro";
 import Services from "@/components/home/Services";
 import EmergencyBand from "@/components/home/EmergencyBand";
@@ -74,6 +75,8 @@ export default function Home() {
     <>
       {/* The film/photo behind the headline, then the license line and the two doors */}
       <Hero />
+      {/* December only: the Christmas greeting (src/content/christmas.ts) */}
+      <ChristmasGreeting />
       <HomeIntro />
       {/* Services, the emergency band, the proof numbers */}
       <Services />

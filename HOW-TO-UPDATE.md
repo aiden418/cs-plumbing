@@ -237,6 +237,14 @@ the jobs that still have open items.
 customers read ("Open 24 hours, 7 days a week"). `schema` just below it is the
 same hours as Google reads them (days, `opens`, `closes`). Change both together.
 
+**Christmas look:** in `src/content/christmas.ts`. From December 1 through
+January 1 the site shows a string of lights under the header on every page,
+snow over the homepage photo and a greeting under it. On January 2 it is gone
+again, and it comes back next December: there is nothing to publish either
+time. `first` and `last` are the two dates (month, day), `greeting` is the
+wording, and `on: false` switches it all off. To see it on any other day, add
+`?season=christmas` to a page address; `?season=off` shows the page without it.
+
 ## Preview on your Mac and phone
 
 - **While working:** `npm run dev`, then open http://localhost:3000. A photo
