@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import Container from "@/components/ui/Container";
 import PageHero from "@/components/ui/PageHero";
@@ -38,7 +39,7 @@ export default function PrivacyPolicyPage() {
             {/* One reading column on phones, two from lg (reading.css). */}
             <div className="rich-text post-body legal-columns">
               <p>
-                <strong>Last updated:</strong> November 16, 2026
+                <strong>Last updated:</strong> December 3, 2026
               </p>
 
               <p>
@@ -91,9 +92,17 @@ export default function PrivacyPolicyPage() {
                 information confidential.
               </p>
 
-              <h2>
-                Data Security
-              </h2>
+              <h2>Text Messaging</h2>
+              <p>
+                We use your mobile number and SMS consent choices to send the types of texts
+                you agreed to receive. We do not sell or share mobile numbers or SMS opt-in
+                information with third parties or affiliates for their marketing or promotional
+                purposes. We may share information with service providers that deliver messages
+                on our behalf. To stop texts, reply STOP. See our{" "}
+                <Link href="/sms-terms">SMS Terms</Link> for details.
+              </p>
+
+              <h2>Data Security</h2>
               <p>
                 We implement reasonable security measures to protect your
                 personal information. However, no method of electronic

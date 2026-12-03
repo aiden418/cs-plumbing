@@ -46,6 +46,7 @@ export async function POST(request: Request) {
     }
     const { name, email, phone, zip, service, message, source, sourcePath, website } = parsed.data;
     const { address, noticeDate, utilities, connectionStatus, submissionKey } = parsed.data;
+    const { serviceSmsConsent, marketingSmsConsent } = parsed.data;
 
     if (isHoneypotTripped(website)) {
       return NextResponse.json({ success: true });
@@ -88,6 +89,11 @@ export async function POST(request: Request) {
         connectionStatus: escapeHtml(connectionStatus ?? ""),
       };
       const kind = isUtility ? "Utility connection estimate" : source === "chat" ? "Service request (site button)" : "Service request";
+      const smsConsentHtml = sourcePath === "/contact" && source === "form"
+        ? `<p><strong>Service SMS consent:</strong> ${serviceSmsConsent === "yes" ? "Granted" : "Not granted"}</p>
+            <p><strong>Marketing SMS consent:</strong> ${marketingSmsConsent === "yes" ? "Granted" : "Not granted"}</p>
+            <p><strong>Consent recorded:</strong> ${new Date().toISOString()} from the website contact form.</p>`
+        : "";
       const utilityHtml = isUtility
         ? `<h3 style="color: #333; border-bottom: 2px solid #0099FF; padding-bottom: 8px; margin-top: 16px;">Connection details</h3>
             <p><strong>Property address:</strong> ${safe.address || "Not given"}</p>
@@ -116,6 +122,7 @@ export async function POST(request: Request) {
             <p><strong>Service ZIP:</strong> ${safe.zip}</p>
             <p><strong>Service:</strong> ${safe.service}</p>
             <p><strong>Requested from:</strong> ${safe.sourcePath}</p>
+            ${smsConsentHtml}
             ${utilityHtml}
             <h3 style="color: #333; border-bottom: 2px solid #0099FF; padding-bottom: 8px; margin-top: 16px;">Message</h3>
             <p style="white-space: pre-wrap;">${safe.message || "No description provided."}</p>

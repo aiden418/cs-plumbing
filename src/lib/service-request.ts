@@ -14,6 +14,8 @@ export const serviceRequestSchema = z.object({
   source: z.string().max(40).optional(),
   sourcePath: z.string().max(200).optional(),
   website: z.string().optional(),
+  serviceSmsConsent: z.literal("yes").optional(),
+  marketingSmsConsent: z.literal("yes").optional(),
   // City utility (UEP) connection estimates: where the property is, the date
   // printed on the city's Notice of Availability, and what is being connected.
   address: z.string().trim().max(300).optional(),
