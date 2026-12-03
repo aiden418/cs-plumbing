@@ -39,10 +39,12 @@ export default function ServiceRequestForm({
   defaultService = "",
   source = "form",
   compact = false,
+  showSmsConsent = false,
 }: {
   defaultService?: string;
   source?: string;
   compact?: boolean;
+  showSmsConsent?: boolean;
 }) {
   const id = useId();
   const busy = useRef(false);
@@ -224,6 +226,31 @@ export default function ServiceRequestForm({
             compact
           />
         </div>
+        {showSmsConsent && (
+          <div className={cn("space-y-3 text-sm text-muted", wide)}>
+            <label className="flex items-start gap-3">
+              <input className="mt-1 size-4 shrink-0" type="checkbox" name="serviceSmsConsent" value="yes" />
+              <span>
+                I agree to receive service texts from {BUSINESS.fullName} at the number provided,
+                including scheduling, appointment reminders, and updates about my request.
+              </span>
+            </label>
+            <label className="flex items-start gap-3">
+              <input className="mt-1 size-4 shrink-0" type="checkbox" name="marketingSmsConsent" value="yes" />
+              <span>
+                I agree to receive occasional promotional texts from {BUSINESS.fullName} at the
+                number provided, including offers on plumbing services.
+              </span>
+            </label>
+            <p>
+              Both choices are optional. Consent is not a condition of purchase. Message frequency
+              varies. Message and data rates may apply. Reply STOP to opt out or HELP for help.{" "}
+              <Link className="text-link underline underline-offset-[0.2em]" href="/sms-terms">SMS Terms</Link>
+              {" · "}
+              <Link className="text-link underline underline-offset-[0.2em]" href="/privacy-policy">Privacy Policy</Link>
+            </p>
+          </div>
+        )}
         {/* The kit's Honeypot markup, written out: tests/forms-kit.test.ts reads it from this file. */}
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] w-px h-px opacity-0" />
       </fieldset>
@@ -236,7 +263,10 @@ export default function ServiceRequestForm({
         className="w-full sm:w-auto"
         rowClassName={compact ? "sm:flex-col sm:items-stretch" : undefined}
       />
-      <p className="text-sm text-muted">We&apos;ll call or email you about this request. <Link className="text-link underline underline-offset-[0.2em]" href="/privacy-policy">Privacy policy</Link></p>
+      <p className="text-sm text-muted">
+        We&apos;ll call or email you about this request.
+        {!showSmsConsent && <>{" "}<Link className="text-link underline underline-offset-[0.2em]" href="/privacy-policy">Privacy policy</Link></>}
+      </p>
     </form>
   );
 
